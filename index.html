@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shepherding 101 - Interactive Learning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .reading-text {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.125rem;
+            line-height: 1.75;
+            letter-spacing: 0.025em;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+        }
+        
+        .subsection-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+        
+        .body-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+        
+        .small-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .scripture-text {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        .list-spacing li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f8fafc;
+        }
+        
+        .correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+        }
+        
+        .incorrect {
+            background-color: #fef2f2;
+            border-color: #ef4444;
+        }
+        
+        .scenario-card {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .scenario-card:hover {
+            background-color: #f8fafc;
+        }
+        
+        .selected {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+        }
+        
+        .module-item:hover {
+            background-color: #f8fafc;
+        }
+        
+        .module-item.active {
+            background-color: #f1f5f9;
+            border-left: 3px solid #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-80 bg-white border-r border-gray-200 p-6 overflow-y-auto">
+            <div class="mb-8">
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">Shepherding 101</h1>
+                <p class="text-gray-600 text-sm">Interactive Learning Platform</p>
+            </div>
+            
+            <!-- Progress Overview -->
+            <div class="bg-gray-100 rounded-lg p-4 mb-6">
+                <h3 class="text-gray-900 font-semibold mb-3">Overall Progress</h3>
+                <div class="bg-gray-200 rounded-full h-2 mb-2">
+                    <div id="overallProgress" class="progress-bar bg-blue-500 h-2 rounded-full" style="width: 0%"></div>
+                </div>
+                <p class="text-gray-600 text-sm"><span id="progressText">0</span>% Complete</p>
+            </div>
+            
+            <!-- Module Navigation -->
+            <nav class="space-y-2">
+                <div class="module-item" data-module="1">
+                    <div class="flex items-center justify-between p-3 rounded-lg cursor-pointer transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-semibold mr-3">1</div>
+                            <span class="text-gray-900 font-medium">The Shepherd's Role</span>
+                        </div>
+                        <div class="module-status w-3 h-3 rounded-full bg-gray-300"></div>
+                    </div>
+                </div>
+                
+                <div class="module-item" data-module="2">
+                    <div class="flex items-center justify-between p-3 rounded-lg cursor-pointer transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-semibold mr-3">2</div>
+                            <span class="text-gray-900 font-medium">Pastoral Care Principles</span>
+                        </div>
+                        <div class="module-status w-3 h-3 rounded-full bg-gray-300"></div>
+                    </div>
+                </div>
+                
+                <div class="module-item" data-module="3">
+                    <div class="flex items-center justify-between p-3 rounded-lg cursor-pointer transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-semibold mr-3">3</div>
+                            <span class="text-gray-900 font-medium">Spiritual Formation</span>
+                        </div>
+                        <div class="module-status w-3 h-3 rounded-full bg-gray-300"></div>
+                    </div>
+                </div>
+                
+                <div class="module-item" data-module="4">
+                    <div class="flex items-center justify-between p-3 rounded-lg cursor-pointer transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-semibold mr-3">4</div>
+                            <span class="text-gray-900 font-medium">Leadership & Ethics</span>
+                        </div>
+                        <div class="module-status w-3 h-3 rounded-full bg-gray-300"></div>
+                    </div>
+                </div>
+                
+                <div class="module-item" data-module="5">
+                    <div class="flex items-center justify-between p-3 rounded-lg cursor-pointer transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-semibold mr-3">5</div>
+                            <span class="text-gray-900 font-medium">Crisis & Conflict</span>
+                        </div>
+                        <div class="module-status w-3 h-3 rounded-full bg-gray-300"></div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto p-8">
+            <div id="contentArea" class="max-w-4xl mx-auto">
+                <!-- Welcome Screen -->
+                <div id="welcome" class="fade-in">
+                    <div class="bg-white rounded-lg p-8 text-center shadow-sm border border-gray-200">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-4">Welcome to Shepherding 101</h2>
+                        <p class="text-gray-600 text-lg mb-8">An interactive journey through principles of pastoral care, spiritual oversight, and discipleship leadership.</p>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                                <div class="text-3xl mb-3">📚</div>
+                                <h3 class="text-gray-900 font-semibold mb-2">5 Modules</h3>
+                                <p class="text-gray-600 text-sm">Comprehensive lessons covering all aspects of shepherding</p>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                                <div class="text-3xl mb-3">🎯</div>
+                                <h3 class="text-gray-900 font-semibold mb-2">Interactive Learning</h3>
+                                <p class="text-gray-600 text-sm">Quizzes, scenarios, and reflective exercises</p>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                                <div class="text-3xl mb-3">📈</div>
+                                <h3 class="text-gray-900 font-semibold mb-2">Progress Tracking</h3>
+                                <p class="text-gray-600 text-sm">Monitor your learning journey and achievements</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="startLearning()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg transition-colors">
+                            Begin Your Journey
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Module Content (Hidden initially) -->
+                <div id="moduleContent" class="hidden fade-in">
+                    <div class="bg-white rounded-lg p-8 shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 id="moduleTitle" class="text-3xl font-bold text-gray-900 mb-2"></h2>
+                                <p id="moduleSubtitle" class="text-gray-600"></p>
+                            </div>
+                            <button onclick="showWelcome()" class="text-gray-600 hover:text-gray-900 transition-colors">
+                                ← Back to Overview
+                            </button>
+                        </div>
+                        
+                        <!-- Lesson Content -->
+                        <div id="lessonContent" class="space-y-8">
+                            <!-- Content will be dynamically loaded -->
+                        </div>
+                        
+                        <!-- Module Navigation -->
+                        <div class="flex justify-between mt-8 pt-6 border-t border-gray-200">
+                            <button id="prevModule" onclick="navigateModule(-1)" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                Previous Module
+                            </button>
+                            <button id="nextModule" onclick="navigateModule(1)" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                Next Module
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let currentModule = 1;
+        let moduleProgress = {
+            1: { completed: false, quizScore: 0, reflections: {} },
+            2: { completed: false, quizScore: 0, reflections: {} },
+            3: { completed: false, quizScore: 0, reflections: {} },
+            4: { completed: false, quizScore: 0, reflections: {} },
+            5: { completed: false, quizScore: 0, reflections: {} }
+        };
+
+        // Module Data
+        const modules = {
+            1: {
+                title: "The Shepherd's Role",
+                subtitle: "Understanding the heart of pastoral leadership",
+                content: {
+                    sections: [
+                        {
+                            title: "The Biblical Foundation of Shepherding",
+                            text: "The shepherd is entrusted with the care of the flock. A faithful shepherd knows, guides, protects, and nurtures the people God has placed under their care.",
+                            scripture: "John 10:11–14",
+                            expanded: "Throughout Scripture, God uses the metaphor of shepherding to describe spiritual leadership. From David's psalms to Jesus' parables, the shepherd represents one who leads with sacrificial love, intimate knowledge of each sheep, and unwavering commitment to their wellbeing."
+                        },
+                        {
+                            title: "The Four Pillars of Shepherding",
+                            content: [
+                                {
+                                    pillar: "Knowing Your Flock",
+                                    description: "A shepherd knows each sheep by name, understands their needs, recognizes their voice, and notices when one is missing.",
+                                    scripture: "John 10:3-4",
+                                    practical: "This means investing time in personal relationships, remembering important details about people's lives, and being attentive to changes in behavior or spiritual condition."
+                                },
+                                {
+                                    pillar: "Guiding with Wisdom",
+                                    description: "Shepherds lead by going ahead of the flock, showing the way rather than driving from behind.",
+                                    scripture: "Psalm 23:3",
+                                    practical: "Leadership through example, teaching with patience, and providing clear direction while allowing room for growth and learning."
+                                },
+                                {
+                                    pillar: "Protecting from Harm",
+                                    description: "A shepherd stands between the flock and danger, whether from predators, harsh weather, or treacherous terrain.",
+                                    scripture: "1 Peter 5:8",
+                                    practical: "This includes protecting from false teaching, harmful relationships, spiritual attacks, and even protecting people from their own destructive choices when necessary."
+                                },
+                                {
+                                    pillar: "Nurturing Growth",
+                                    description: "Shepherds ensure their flock has access to green pastures and still waters - everything needed for health and growth.",
+                                    scripture: "Psalm 23:2",
+                                    practical: "Creating environments for spiritual growth, providing teaching and discipleship opportunities, and ensuring people have what they need to flourish in their faith."
+                                }
+                            ]
+                        },
+                        {
+                            title: "The Heart of a Shepherd",
+                            text: "Shepherding is fundamentally about the heart. It requires a heart that beats with God's love for His people, a heart that is willing to sacrifice for others, and a heart that finds joy in seeing others grow and succeed.",
+                            scripture: "Ezekiel 34:11-16",
+                            points: [
+                                "Compassion that moves you to action when you see people hurting",
+                                "Patience that endures through slow growth and repeated failures",
+                                "Humility that recognizes you are also a sheep under the Chief Shepherd",
+                                "Courage to make difficult decisions for the good of the flock",
+                                "Wisdom to know when to comfort and when to challenge"
+                            ]
+                        },
+                        {
+                            title: "Modern Challenges for Shepherds",
+                            challenges: [
+                                {
+                                    challenge: "Information Overload",
+                                    description: "In our digital age, people are bombarded with information, making it harder to hear God's voice.",
+                                    response: "Help people develop discernment and create space for quiet reflection and prayer."
+                                },
+                                {
+                                    challenge: "Individualistic Culture",
+                                    description: "Many people resist authority and prefer to 'do their own thing' rather than follow leadership.",
+                                    response: "Lead through relationship and influence rather than position and power. Earn the right to be heard."
+                                },
+                                {
+                                    challenge: "Rapid Change",
+                                    description: "Society, technology, and culture change rapidly, creating uncertainty and anxiety.",
+                                    response: "Anchor people in timeless truths while helping them navigate contemporary challenges with biblical wisdom."
+                                },
+                                {
+                                    challenge: "Scattered Flocks",
+                                    description: "People live busy, fragmented lives with multiple commitments and distractions.",
+                                    response: "Be intentional about creating meaningful connections and prioritizing quality over quantity in relationships."
+                                }
+                            ]
+                        }
+                    ],
+                    reflections: [
+                        "What does it mean to be a shepherd in your current ministry context?",
+                        "How can you balance protection and freedom in guiding your flock?",
+                        "Which of the four pillars of shepherding do you find most challenging, and why?",
+                        "How do you cultivate the heart qualities needed for effective shepherding?"
+                    ],
+                    quiz: {
+                        question: "Who is the model shepherd for all leaders?",
+                        options: ["Moses", "David", "Jesus", "Paul"],
+                        correct: 2,
+                        explanation: "Jesus is the Good Shepherd who laid down His life for the sheep, serving as the ultimate model for all pastoral leadership."
+                    }
+                }
+            },
+            2: {
+                title: "Pastoral Care Principles",
+                subtitle: "The art of caring for souls with wisdom and compassion",
+                content: {
+                    sections: [
+                        {
+                            title: "The Foundation of Pastoral Care",
+                            text: "Listen actively, respond with wisdom, and pray continually. Pastoral care requires empathy, discernment, and humility.",
+                            scripture: "James 1:19, Galatians 6:2",
+                            expanded: "Pastoral care is the ministry of presence - being with people in their joys and sorrows, victories and struggles. It's about creating sacred space where people can encounter God's love through human compassion and understanding."
+                        },
+                        {
+                            title: "The Art of Active Listening",
+                            content: [
+                                {
+                                    principle: "Listen with Your Whole Being",
+                                    description: "Give your full attention - put away distractions, make eye contact, and be fully present in the moment.",
+                                    scripture: "Proverbs 18:13",
+                                    practical: "Turn off your phone, face the person, lean in slightly, and resist the urge to formulate responses while they're speaking."
+                                },
+                                {
+                                    principle: "Listen for Emotions, Not Just Facts",
+                                    description: "Pay attention to what people are feeling, not just what they're saying. Often the emotion behind the words is more important than the words themselves.",
+                                    scripture: "Romans 12:15",
+                                    practical: "Notice tone of voice, body language, and what's not being said. Reflect back what you hear: 'It sounds like you're feeling overwhelmed.'"
+                                },
+                                {
+                                    principle: "Listen Without Judgment",
+                                    description: "Create a safe space where people can share honestly without fear of condemnation or immediate correction.",
+                                    scripture: "Romans 14:13",
+                                    practical: "Avoid giving advice too quickly. Ask clarifying questions instead of making assumptions. Remember that understanding doesn't mean agreeing."
+                                },
+                                {
+                                    principle: "Listen for God's Voice",
+                                    description: "While listening to people, also listen for how God might be working in their situation and what He might want to say through you.",
+                                    scripture: "1 Samuel 3:9",
+                                    practical: "Pray silently while listening. Ask God for wisdom and discernment. Be open to Scripture that comes to mind, but share it thoughtfully."
+                                }
+                            ]
+                        },
+                        {
+                            title: "Responding with Wisdom",
+                            text: "After listening comes the delicate art of responding. Not every situation requires advice - sometimes presence is enough. When words are needed, they should be seasoned with grace and truth.",
+                            scripture: "Colossians 4:6",
+                            guidelines: [
+                                "Ask permission before giving advice: 'Would it be helpful if I shared some thoughts?'",
+                                "Speak truth in love, balancing honesty with compassion",
+                                "Point people to Scripture and prayer, not just human solutions",
+                                "Know when to refer to professional counselors or other specialists",
+                                "Follow up - pastoral care doesn't end with one conversation"
+                            ]
+                        },
+                        {
+                            title: "Common Pastoral Care Situations",
+                            situations: [
+                                {
+                                    situation: "Grief and Loss",
+                                    approach: "Be present more than you speak. Avoid clichés like 'everything happens for a reason.' Allow people to express anger and sadness.",
+                                    scripture: "Romans 12:15, Ecclesiastes 3:4",
+                                    practical: "Bring food, help with practical needs, remember anniversaries, and be patient with the grieving process."
+                                },
+                                {
+                                    situation: "Marital Conflict",
+                                    approach: "Listen to both parties separately first. Focus on communication patterns rather than taking sides. Encourage professional counseling when needed.",
+                                    scripture: "Matthew 19:3-9, Ephesians 5:21-33",
+                                    practical: "Set boundaries about confidentiality. Don't become a go-between. Help couples learn healthy conflict resolution."
+                                },
+                                {
+                                    situation: "Spiritual Doubt",
+                                    approach: "Normalize questions and doubts as part of faith journey. Explore the root causes. Provide resources for study and growth.",
+                                    scripture: "Jude 1:22, Mark 9:24",
+                                    practical: "Share your own struggles with doubt. Recommend books, podcasts, or mentors. Create safe spaces for honest questions."
+                                },
+                                {
+                                    situation: "Mental Health Struggles",
+                                    approach: "Take mental health seriously. Encourage professional help while providing spiritual support. Avoid spiritual bypassing.",
+                                    scripture: "Psalm 34:18, Matthew 11:28-30",
+                                    practical: "Learn about mental health resources in your community. Understand the difference between spiritual and clinical issues."
+                                }
+                            ]
+                        },
+                        {
+                            title: "Boundaries in Pastoral Care",
+                            text: "Healthy boundaries protect both the caregiver and those receiving care. They prevent burnout, maintain appropriate relationships, and ensure effective ministry.",
+                            boundaries: [
+                                "Time boundaries: Set limits on availability and emergency contacts",
+                                "Emotional boundaries: Care deeply without taking on others' problems as your own",
+                                "Physical boundaries: Maintain appropriate physical contact and meeting locations",
+                                "Confidentiality boundaries: Know what to keep private and what must be reported",
+                                "Competency boundaries: Recognize when issues require professional intervention"
+                            ]
+                        }
+                    ],
+                    reflections: [
+                        "How do you practice active listening in pastoral settings?",
+                        "Which Scripture passages can guide your response to grief or doubt?",
+                        "What boundaries do you need to establish or strengthen in your pastoral care?",
+                        "How do you care for your own soul while caring for others?"
+                    ],
+                    scenario: {
+                        situation: "A member of your church shares they are struggling with doubt and guilt. How do you respond?",
+                        options: [
+                            "Give immediate advice and solutions",
+                            "Listen carefully, validate feelings, and pray together",
+                            "Refer them to a different leader immediately"
+                        ],
+                        correct: 1,
+                        feedback: "Active listening and validation create a safe space for healing. Prayer invites God's presence into the conversation."
+                    }
+                }
+            },
+            3: {
+                title: "Spiritual Formation of Others",
+                subtitle: "Guiding others in their journey of spiritual growth",
+                content: {
+                    sections: [
+                        {
+                            title: "Understanding Spiritual Formation",
+                            text: "Spiritual growth is cultivated through prayer, study of the Word, and community life. A shepherd guides by example and encouragement.",
+                            scripture: "1 Thessalonians 5:11, Colossians 1:28",
+                            expanded: "Spiritual formation is the process of being conformed to the image of Christ. It's not just about gaining knowledge, but about transformation of heart, mind, and character. As shepherds, we create environments and provide tools that facilitate this divine work."
+                        },
+                        {
+                            title: "The Process of Spiritual Growth",
+                            stages: [
+                                {
+                                    stage: "Awakening",
+                                    description: "The initial recognition of spiritual need and God's call",
+                                    characteristics: ["Curiosity about faith", "Asking questions", "Seeking meaning", "Open to spiritual experiences"],
+                                    shepherd_role: "Create welcoming environments, answer questions patiently, share your own story"
+                                },
+                                {
+                                    stage: "Learning",
+                                    description: "Acquiring foundational knowledge and basic spiritual disciplines",
+                                    characteristics: ["Eager to learn", "Developing habits", "Building relationships", "Experiencing growth"],
+                                    shepherd_role: "Provide solid teaching, model spiritual disciplines, offer mentorship"
+                                },
+                                {
+                                    stage: "Maturing",
+                                    description: "Deepening faith through challenges and consistent practice",
+                                    characteristics: ["Weathering storms", "Serving others", "Leading others", "Seeking deeper intimacy with God"],
+                                    shepherd_role: "Provide challenging opportunities, offer wisdom during trials, encourage leadership development"
+                                },
+                                {
+                                    stage: "Multiplying",
+                                    description: "Reproducing faith in others and leaving a legacy",
+                                    characteristics: ["Mentoring others", "Leading ministries", "Planting churches", "Training leaders"],
+                                    shepherd_role: "Release into ministry, provide ongoing support, celebrate their impact"
+                                }
+                            ]
+                        },
+                        {
+                            title: "Essential Elements of Formation",
+                            elements: [
+                                {
+                                    element: "Scripture Engagement",
+                                    description: "Regular, meaningful interaction with God's Word",
+                                    methods: ["Personal Bible study", "Group discussions", "Scripture memorization", "Meditation on passages"],
+                                    scripture: "2 Timothy 3:16-17"
+                                },
+                                {
+                                    element: "Prayer and Worship",
+                                    description: "Developing intimacy with God through communication and adoration",
+                                    methods: ["Personal prayer time", "Corporate worship", "Contemplative practices", "Prayer journaling"],
+                                    scripture: "1 Thessalonians 5:17"
+                                },
+                                {
+                                    element: "Community Life",
+                                    description: "Growing in relationship with other believers",
+                                    methods: ["Small groups", "Accountability partnerships", "Service teams", "Mentoring relationships"],
+                                    scripture: "Hebrews 10:24-25"
+                                },
+                                {
+                                    element: "Service and Mission",
+                                    description: "Expressing faith through acts of love and evangelism",
+                                    methods: ["Local service projects", "Global missions", "Evangelism training", "Justice initiatives"],
+                                    scripture: "Ephesians 2:10"
+                                }
+                            ]
+                        },
+                        {
+                            title: "Individualized Formation Plans",
+                            text: "Every person is unique, with different learning styles, life experiences, and spiritual gifts. Effective shepherds adapt their approach to meet individual needs while maintaining biblical foundations.",
+                            considerations: [
+                                "Learning style: Visual, auditory, kinesthetic, or reading/writing",
+                                "Personality type: Introvert vs. extrovert, thinking vs. feeling",
+                                "Life stage: Young adult, parent, empty nester, senior",
+                                "Spiritual gifts: Teaching, serving, leading, encouraging, etc.",
+                                "Past experiences: Church background, trauma, cultural context",
+                                "Current challenges: Work stress, family issues, health concerns"
+                            ]
+                        }
+                    ],
+                    reflections: [
+                        "Which formation pathway best suits your current ministry context?",
+                        "How can you adapt these pathways to individual needs?",
+                        "What stage of spiritual growth are most of your people in?",
+                        "How do you balance group formation with individual discipleship?"
+                    ],
+                    activity: {
+                        title: "Choose a Discipleship Pathway",
+                        options: [
+                            {
+                                name: "Prayer-Focused Pathway",
+                                description: "Emphasizes developing a deep prayer life and intimacy with God",
+                                practices: ["Daily prayer times", "Contemplative prayer", "Prayer journaling", "Intercession training"]
+                            },
+                            {
+                                name: "Scripture Engagement Pathway",
+                                description: "Centers on deep study and application of God's Word",
+                                practices: ["Bible study methods", "Scripture memorization", "Hermeneutics", "Teaching skills"]
+                            },
+                            {
+                                name: "Community Service Pathway",
+                                description: "Focuses on serving others as an expression of faith",
+                                practices: ["Service projects", "Mercy ministry", "Evangelism", "Social justice"]
+                            }
+                        ]
+                    }
+                }
+            },
+            4: {
+                title: "Leadership and Ethics",
+                subtitle: "Leading with integrity and Christ-like character",
+                content: {
+                    sections: [
+                        {
+                            title: "The Foundation of Ethical Leadership",
+                            text: "Leadership in the church is not about power, but stewardship. Ethical leadership models Christ in all decisions.",
+                            scripture: "1 Peter 5:2–3, Proverbs 11:3",
+                            expanded: "Christian leadership is fundamentally different from worldly leadership. It's not about climbing ladders or accumulating power, but about serving others and stewarding the resources God has entrusted to us. Every decision must be filtered through the question: 'What would Jesus do?'"
+                        },
+                        {
+                            title: "Core Ethical Principles",
+                            principles: [
+                                {
+                                    principle: "Integrity",
+                                    description: "Alignment between beliefs, words, and actions",
+                                    scripture: "Psalm 25:21",
+                                    application: "Be the same person in public and private. Keep your promises. Admit mistakes quickly and make things right."
+                                },
+                                {
+                                    principle: "Transparency",
+                                    description: "Open and honest communication about decisions and processes",
+                                    scripture: "Ephesians 4:25",
+                                    application: "Share information appropriately. Explain the 'why' behind decisions. Create systems for feedback and questions."
+                                },
+                                {
+                                    principle: "Accountability",
+                                    description: "Willingness to be held responsible for actions and decisions",
+                                    scripture: "Proverbs 27:17",
+                                    application: "Establish accountability relationships. Submit to oversight. Create checks and balances in decision-making."
+                                },
+                                {
+                                    principle: "Humility",
+                                    description: "Recognizing that leadership is service, not privilege",
+                                    scripture: "Philippians 2:3-4",
+                                    application: "Listen more than you speak. Admit when you don't know something. Celebrate others' successes."
+                                },
+                                {
+                                    principle: "Justice",
+                                    description: "Fair treatment of all people regardless of status or position",
+                                    scripture: "Micah 6:8",
+                                    application: "Apply rules consistently. Advocate for the marginalized. Make decisions based on principles, not favoritism."
+                                }
+                            ]
+                        },
+                        {
+                            title: "Common Ethical Challenges",
+                            challenges: [
+                                {
+                                    challenge: "Conflicts of Interest",
+                                    description: "When personal interests compete with organizational interests",
+                                    examples: ["Hiring family members", "Business deals with church members", "Using position for personal gain"],
+                                    response: "Disclose potential conflicts, recuse yourself from decisions, establish clear policies"
+                                },
+                                {
+                                    challenge: "Confidentiality Dilemmas",
+                                    description: "Balancing privacy with transparency and safety",
+                                    examples: ["Pastoral counseling secrets", "Staff performance issues", "Financial irregularities"],
+                                    response: "Establish clear confidentiality policies, know legal reporting requirements, seek wise counsel"
+                                },
+                                {
+                                    challenge: "Power Dynamics",
+                                    description: "Managing the influence that comes with leadership position",
+                                    examples: ["Romantic relationships", "Financial decisions", "Hiring and firing"],
+                                    response: "Recognize your influence, establish boundaries, create accountability structures"
+                                },
+                                {
+                                    challenge: "Resource Allocation",
+                                    description: "Making fair decisions about limited resources",
+                                    examples: ["Budget priorities", "Staff time", "Facility usage"],
+                                    response: "Use clear criteria for decisions, involve stakeholders in planning, communicate rationale"
+                                }
+                            ]
+                        },
+                        {
+                            title: "Building Ethical Culture",
+                            text: "Ethical leadership isn't just about individual behavior - it's about creating an environment where ethical behavior is expected, supported, and celebrated.",
+                            strategies: [
+                                "Model ethical behavior consistently in all situations",
+                                "Establish clear policies and procedures for common ethical dilemmas",
+                                "Provide regular training on ethical decision-making",
+                                "Create safe channels for reporting ethical concerns",
+                                "Celebrate and reward ethical behavior publicly",
+                                "Address ethical failures quickly and appropriately",
+                                "Regularly assess and improve ethical systems"
+                            ]
+                        }
+                    ],
+                    reflections: [
+                        "How do you maintain accountability in your leadership role?",
+                        "What practices help you lead with humility and integrity?",
+                        "Which ethical challenges do you find most difficult to navigate?",
+                        "How can you better model ethical behavior for those you lead?"
+                    ],
+                    quiz: {
+                        question: "What is a hallmark of ethical church leadership?",
+                        options: ["Authority over others", "Transparency and accountability", "Popularity", "Fast decision-making"],
+                        correct: 1,
+                        explanation: "Transparency and accountability ensure that leaders remain humble servants, not authoritarian rulers."
+                    },
+                    scenario: {
+                        situation: "You discover a team member has been spreading unverified rumors. What do you do?",
+                        options: [
+                            "Address it publicly in the next meeting",
+                            "Speak with them privately first",
+                            "Ignore it and hope it stops"
+                        ],
+                        correct: 1,
+                        feedback: "Matthew 18:15-17 teaches us to address issues privately first, with grace and truth."
+                    }
+                }
+            },
+            5: {
+                title: "Crisis and Conflict Management",
+                subtitle: "Navigating difficult situations with wisdom and grace",
+                content: {
+                    sections: [
+                        {
+                            title: "Understanding Conflict in Ministry",
+                            text: "Conflict is inevitable; the shepherd intervenes with grace, wisdom, and humility.",
+                            scripture: "Matthew 5:9, Romans 12:18",
+                            expanded: "Conflict isn't necessarily bad - it can lead to growth, clarity, and stronger relationships when handled well. The goal isn't to avoid all conflict, but to navigate it in ways that honor God and build up the body of Christ."
+                        },
+                        {
+                            title: "Types of Conflict",
+                            types: [
+                                {
+                                    type: "Task Conflict",
+                                    description: "Disagreements about goals, procedures, or the distribution of resources",
+                                    examples: ["Budget priorities", "Ministry strategies", "Event planning"],
+                                    approach: "Focus on facts and objectives, seek win-win solutions, clarify roles and expectations"
+                                },
+                                {
+                                    type: "Process Conflict",
+                                    description: "Disagreements about how to accomplish tasks or make decisions",
+                                    examples: ["Meeting procedures", "Decision-making authority", "Communication methods"],
+                                    approach: "Establish clear processes, document agreements, improve communication systems"
+                                },
+                                {
+                                    type: "Relationship Conflict",
+                                    description: "Personal tensions and incompatibilities between individuals",
+                                    examples: ["Personality clashes", "Past hurts", "Communication styles"],
+                                    approach: "Address underlying issues, facilitate understanding, sometimes separate individuals"
+                                },
+                                {
+                                    type: "Values Conflict",
+                                    description: "Disagreements about fundamental beliefs or principles",
+                                    examples: ["Theological differences", "Ministry philosophy", "Ethical standards"],
+                                    approach: "Clarify core values, seek biblical guidance, sometimes agree to disagree"
+                                }
+                            ]
+                        },
+                        {
+                            title: "The Conflict Resolution Process",
+                            steps: [
+                                {
+                                    step: "1. Assess the Situation",
+                                    description: "Gather information and understand the scope of the conflict",
+                                    actions: ["Listen to all parties", "Identify the real issues", "Determine urgency level", "Consider your role"]
+                                },
+                                {
+                                    step: "2. Create Safe Space",
+                                    description: "Establish ground rules for productive dialogue",
+                                    actions: ["Set meeting guidelines", "Ensure confidentiality", "Manage emotions", "Focus on behavior, not character"]
+                                },
+                                {
+                                    step: "3. Facilitate Understanding",
+                                    description: "Help parties see each other's perspectives",
+                                    actions: ["Encourage active listening", "Reflect back what you hear", "Ask clarifying questions", "Identify common ground"]
+                                },
+                                {
+                                    step: "4. Generate Solutions",
+                                    description: "Work together to find mutually acceptable resolutions",
+                                    actions: ["Brainstorm options", "Evaluate alternatives", "Seek win-win outcomes", "Consider biblical principles"]
+                                },
+                                {
+                                    step: "5. Implement and Follow Up",
+                                    description: "Put agreements into action and monitor progress",
+                                    actions: ["Document agreements", "Set timelines", "Check in regularly", "Adjust as needed"]
+                                }
+                            ]
+                        },
+                        {
+                            title: "Crisis Management Principles",
+                            text: "Crises require immediate attention and careful handling to prevent long-term damage to relationships and ministry effectiveness.",
+                            principles: [
+                                "Act quickly but don't rush to judgment",
+                                "Gather accurate information before making decisions",
+                                "Communicate transparently while protecting privacy",
+                                "Prioritize people over programs or reputation",
+                                "Seek wise counsel from trusted advisors",
+                                "Document decisions and actions taken",
+                                "Learn from the crisis to prevent future occurrences"
+                            ],
+                            crisis_types: [
+                                "Moral failures by leaders",
+                                "Financial irregularities",
+                                "Accusations of abuse",
+                                "Natural disasters affecting facilities",
+                                "Public relations crises",
+                                "Staff conflicts or departures",
+                                "Doctrinal controversies"
+                            ]
+                        },
+                        {
+                            title: "Preventing Conflict and Crisis",
+                            text: "The best conflict management is conflict prevention. Creating healthy systems and culture reduces the likelihood and severity of conflicts.",
+                            prevention_strategies: [
+                                "Establish clear communication channels and expectations",
+                                "Create policies for common conflict areas",
+                                "Provide regular training on conflict resolution",
+                                "Build strong relationships during peaceful times",
+                                "Address small issues before they become big problems",
+                                "Foster a culture of grace and forgiveness",
+                                "Regularly assess and improve organizational health"
+                            ]
+                        }
+                    ],
+                    reflections: [
+                        "How can you foster a culture of reconciliation in your team?",
+                        "What Scripture guides your response to conflict?",
+                        "What conflicts have you handled well, and what made the difference?",
+                        "How do you prepare yourself emotionally and spiritually for difficult conversations?"
+                    ],
+                    scenario: {
+                        situation: "Two volunteers disagree publicly over ministry decisions. How do you handle the situation?",
+                        options: [
+                            "Ignore it and let them work it out",
+                            "Mediate privately with both parties",
+                            "Remove both volunteers from their positions"
+                        ],
+                        correct: 1,
+                        feedback: "Private mediation allows for honest dialogue while preserving dignity and relationships."
+                    }
+                }
+            }
+        };
+
+        // Initialize app
+        function init() {
+            loadProgress();
+            updateProgressDisplay();
+            setupEventListeners();
+        }
+
+        function setupEventListeners() {
+            // Module navigation
+            document.querySelectorAll('.module-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const moduleNum = parseInt(item.dataset.module);
+                    loadModule(moduleNum);
+                });
+            });
+        }
+
+        function startLearning() {
+            loadModule(1);
+        }
+
+        function showWelcome() {
+            document.getElementById('welcome').classList.remove('hidden');
+            document.getElementById('moduleContent').classList.add('hidden');
+        }
+
+        function loadModule(moduleNum) {
+            currentModule = moduleNum;
+            const module = modules[moduleNum];
+            
+            document.getElementById('welcome').classList.add('hidden');
+            document.getElementById('moduleContent').classList.remove('hidden');
+            
+            document.getElementById('moduleTitle').textContent = module.title;
+            document.getElementById('moduleSubtitle').textContent = module.subtitle;
+            
+            renderModuleContent(module);
+            updateNavigationButtons();
+            updateModuleStatus();
+        }
+
+        function renderModuleContent(module) {
+            const content = module.content;
+            const lessonContent = document.getElementById('lessonContent');
+            
+            let html = '';
+            
+            // Render sections if they exist
+            if (content.sections) {
+                content.sections.forEach((section, index) => {
+                    html += `<div class="bg-gray-50 rounded-lg p-6 mb-6 border border-gray-200">`;
+                    html += `<h3 class="section-title text-gray-900">${section.title}</h3>`;
+                    
+                    if (section.text && section.scripture) {
+                        html += `
+                            <blockquote class="border-l-4 border-blue-500 pl-6 mb-6">
+                                <p class="scripture-text text-gray-700">"${section.text}"</p>
+                                <footer class="text-blue-600 mt-3 text-base">—Inspired by ${section.scripture}</footer>
+                            </blockquote>
+                        `;
+                    }
+                    
+                    if (section.expanded) {
+                        html += `<p class="reading-text text-gray-700 mb-6">${section.expanded}</p>`;
+                    }
+                    
+                    // Render content array (for pillars, principles, etc.)
+                    if (section.content) {
+                        section.content.forEach(item => {
+                            html += `
+                                <div class="mb-6 p-5 bg-white rounded-lg border border-gray-200">
+                                    <h4 class="subsection-title text-gray-900">${item.pillar || item.principle}</h4>
+                                    <p class="body-text text-gray-700">${item.description}</p>
+                                    <p class="text-blue-600 text-base mb-3 font-medium">${item.scripture}</p>
+                                    <p class="small-text text-gray-600 italic">${item.practical || item.application}</p>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // Render points list
+                    if (section.points) {
+                        html += `<ul class="body-text text-gray-700 list-spacing">`;
+                        section.points.forEach(point => {
+                            html += `<li class="flex items-start"><span class="text-blue-500 mr-3 mt-1">•</span><span>${point}</span></li>`;
+                        });
+                        html += `</ul>`;
+                    }
+                    
+                    // Render challenges
+                    if (section.challenges) {
+                        section.challenges.forEach(challenge => {
+                            html += `
+                                <div class="mb-6 p-5 glass rounded-lg">
+                                    <h4 class="subsection-title text-white">${challenge.challenge}</h4>
+                                    <p class="body-text text-blue-100">${challenge.description}</p>
+                                    <p class="small-text text-blue-200"><strong>Response:</strong> ${challenge.response}</p>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // Render stages
+                    if (section.stages) {
+                        section.stages.forEach(stage => {
+                            html += `
+                                <div class="mb-6 p-5 glass rounded-lg">
+                                    <h4 class="subsection-title text-white">${stage.stage}</h4>
+                                    <p class="body-text text-blue-100">${stage.description}</p>
+                                    <div class="mb-4">
+                                        <p class="text-yellow-400 text-base font-medium mb-2">Characteristics:</p>
+                                        <ul class="small-text text-blue-200 ml-4 list-spacing">
+                                            ${stage.characteristics.map(char => `<li>• ${char}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <p class="small-text text-blue-200"><strong>Shepherd's Role:</strong> ${stage.shepherd_role}</p>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // Render elements
+                    if (section.elements) {
+                        section.elements.forEach(element => {
+                            html += `
+                                <div class="mb-4 p-4 glass rounded-lg">
+                                    <h4 class="text-white font-semibold mb-2">${element.element}</h4>
+                                    <p class="text-blue-100 mb-2">${element.description}</p>
+                                    <p class="text-yellow-400 text-sm mb-2">${element.scripture}</p>
+                                    <div>
+                                        <p class="text-blue-200 text-sm font-medium">Methods:</p>
+                                        <ul class="text-blue-200 text-sm ml-4">
+                                            ${element.methods.map(method => `<li>• ${method}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // Render considerations
+                    if (section.considerations) {
+                        html += `<ul class="text-blue-100 space-y-2">`;
+                        section.considerations.forEach(consideration => {
+                            html += `<li class="flex items-start"><span class="text-yellow-400 mr-2">•</span>${consideration}</li>`;
+                        });
+                        html += `</ul>`;
+                    }
+                    
+                    // Render principles
+                    if (section.principles) {
+                        section.principles.forEach(principle => {
+                            html += `
+                                <div class="mb-4 p-4 glass rounded-lg">
+                                    <h4 class="text-white font-semibold mb-2">${principle.principle}</h4>
+                                    <p class="text-blue-100 mb-2">${principle.description}</p>
+                                    <p class="text-yellow-400 text-sm mb-2">${principle.scripture}</p>
+                                    <p class="text-blue-200 text-sm italic">${principle.application}</p>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // Render guidelines
+                    if (section.guidelines) {
+                        html += `<ul class="text-blue-100 space-y-2">`;
+                        section.guidelines.forEach(guideline => {
+                            html += `<li class="flex items-start"><span class="text-yellow-400 mr-2">•</span>${guideline}</li>`;
+                        });
+                        html += `</ul>`;
+                    }
+                    
+                    // Render situations
+                    if (section.situations) {
+                        section.situations.forEach(situation => {
+                            html += `
+                                <div class="mb-4 p-4 glass rounded-lg">
+                                    <h4 class="text-white font-semibold mb-2">${situation.situation}</h4>
+                                    <p class="text-blue-100 mb-2">${situation.approach}</p>
+                                    <p class="text-yellow-400 text-sm mb-2">${situation.scripture}</p>
+                                    <p class="text-blue-200 text-sm italic">${situation.practical}</p>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // Render boundaries
+                    if (section.boundaries) {
+                        html += `<ul class="text-blue-100 space-y-2">`;
+                        section.boundaries.forEach(boundary => {
+                            html += `<li class="flex items-start"><span class="text-yellow-400 mr-2">•</span>${boundary}</li>`;
+                        });
+                        html += `</ul>`;
+                    }
+                    
+                    // Render strategies
+                    if (section.strategies) {
+                        html += `<ul class="text-blue-100 space-y-2">`;
+                        section.strategies.forEach(strategy => {
+                            html += `<li class="flex items-start"><span class="text-yellow-400 mr-2">•</span>${strategy}</li>`;
+                        });
+                        html += `</ul>`;
+                    }
+                    
+                    // Render types
+                    if (section.types) {
+                        section.types.forEach(type => {
+                            html += `
+                                <div class="mb-4 p-4 glass rounded-lg">
+                                    <h4 class="text-white font-semibold mb-2">${type.type}</h4>
+                                    <p class="text-blue-100 mb-2">${type.description}</p>
+                                    <div class="mb-2">
+                                        <p class="text-yellow-400 text-sm font-medium">Examples:</p>
+                                        <ul class="text-blue-200 text-sm ml-4">
+                                            ${type.examples.map(example => `<li>• ${example}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <p class="text-blue-200 text-sm"><strong>Approach:</strong> ${type.approach}</p>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // Render steps
+                    if (section.steps) {
+                        section.steps.forEach(step => {
+                            html += `
+                                <div class="mb-4 p-4 glass rounded-lg">
+                                    <h4 class="text-white font-semibold mb-2">${step.step}</h4>
+                                    <p class="text-blue-100 mb-2">${step.description}</p>
+                                    <div>
+                                        <p class="text-yellow-400 text-sm font-medium">Actions:</p>
+                                        <ul class="text-blue-200 text-sm ml-4">
+                                            ${step.actions.map(action => `<li>• ${action}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // Render crisis types
+                    if (section.crisis_types) {
+                        html += `
+                            <div class="mt-4">
+                                <p class="text-yellow-400 text-sm font-medium mb-2">Common Crisis Types:</p>
+                                <ul class="text-blue-100 space-y-1">
+                                    ${section.crisis_types.map(type => `<li class="flex items-start"><span class="text-yellow-400 mr-2">•</span>${type}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    }
+                    
+                    // Render prevention strategies
+                    if (section.prevention_strategies) {
+                        html += `<ul class="text-blue-100 space-y-2">`;
+                        section.prevention_strategies.forEach(strategy => {
+                            html += `<li class="flex items-start"><span class="text-yellow-400 mr-2">•</span>${strategy}</li>`;
+                        });
+                        html += `</ul>`;
+                    }
+                    
+                    html += `</div>`;
+                });
+            } else {
+                // Fallback for old format
+                html += `
+                    <div class="glass-dark rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-white mb-4">Core Teaching</h3>
+                        <blockquote class="border-l-4 border-yellow-400 pl-6 mb-4">
+                            <p class="text-blue-100 text-lg italic">"${content.text}"</p>
+                            <footer class="text-yellow-400 mt-2">—Inspired by ${content.scripture}</footer>
+                        </blockquote>
+                    </div>
+                `;
+            }
+
+            // Add quiz if present
+            if (content.quiz) {
+                html += `
+                    <div class="glass-dark rounded-lg p-6">
+                        <h3 class="section-title text-white">Knowledge Check</h3>
+                        <div id="quiz-${currentModule}">
+                            <p class="body-text text-blue-100 font-medium">${content.quiz.question}</p>
+                            <div class="space-y-3">
+                                ${content.quiz.options.map((option, index) => `
+                                    <button class="quiz-option w-full text-left p-5 rounded-lg glass border-2 border-transparent text-white hover:border-blue-400 transition-all body-text" 
+                                            onclick="selectQuizAnswer(${currentModule}, ${index})">
+                                        ${String.fromCharCode(65 + index)}) ${option}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div id="quiz-feedback-${currentModule}" class="mt-4 hidden">
+                                <div class="p-4 rounded-lg glass-dark">
+                                    <p id="quiz-result-${currentModule}" class="font-semibold mb-2"></p>
+                                    <p id="quiz-explanation-${currentModule}" class="text-blue-100"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Add scenario if present
+            if (content.scenario) {
+                html += `
+                    <div class="glass-dark rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-white mb-4">Case Study</h3>
+                        <div id="scenario-${currentModule}">
+                            <p class="text-blue-100 mb-4 font-medium">${content.scenario.situation}</p>
+                            <div class="space-y-3">
+                                ${content.scenario.options.map((option, index) => `
+                                    <button class="scenario-card w-full text-left p-4 rounded-lg glass border-2 border-transparent text-white hover:border-blue-400 transition-all" 
+                                            onclick="selectScenarioAnswer(${currentModule}, ${index})">
+                                        Option ${String.fromCharCode(65 + index)}: ${option}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div id="scenario-feedback-${currentModule}" class="mt-4 hidden">
+                                <div class="p-4 rounded-lg glass-dark">
+                                    <p id="scenario-result-${currentModule}" class="font-semibold mb-2"></p>
+                                    <p id="scenario-explanation-${currentModule}" class="text-blue-100"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Add activity if present
+            if (content.activity) {
+                html += `
+                    <div class="glass-dark rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-white mb-4">${content.activity.title}</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            ${content.activity.options.map((option, index) => `
+                                <div class="pathway-card glass rounded-lg p-4 cursor-pointer border-2 border-transparent hover:border-blue-400 transition-all" 
+                                     onclick="selectPathway(${index})">
+                                    <h4 class="text-white font-semibold mb-2">${option.name}</h4>
+                                    <p class="text-blue-100 text-sm mb-3">${option.description}</p>
+                                    <ul class="text-blue-200 text-xs space-y-1">
+                                        ${option.practices.map(practice => `<li>• ${practice}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div id="pathway-feedback" class="mt-4 hidden">
+                            <div class="p-4 rounded-lg glass">
+                                <p class="text-white font-semibold">Great choice! This pathway will help you develop specific skills for discipleship.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Add reflections
+            html += `
+                <div class="glass-dark rounded-lg p-6">
+                    <h3 class="section-title text-white">Reflection Questions</h3>
+                    <div class="space-y-6">
+                        ${content.reflections.map((question, index) => `
+                            <div>
+                                <label class="block body-text text-blue-100 mb-3 font-medium">${index + 1}. ${question}</label>
+                                <textarea id="reflection-${currentModule}-${index}" 
+                                         class="w-full p-4 rounded-lg bg-white bg-opacity-10 text-white placeholder-blue-200 border border-white border-opacity-20 focus:border-blue-400 focus:outline-none resize-none body-text" 
+                                         rows="4" 
+                                         placeholder="Share your thoughts..."
+                                         onchange="saveReflection(${currentModule}, ${index}, this.value)"></textarea>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button onclick="exportReflections()" class="mt-4 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        Export Reflections
+                    </button>
+                </div>
+            `;
+
+            lessonContent.innerHTML = html;
+            loadSavedReflections();
+        }
+
+        function selectQuizAnswer(moduleNum, answerIndex) {
+            const quiz = modules[moduleNum].content.quiz;
+            const isCorrect = answerIndex === quiz.correct;
+            
+            // Update UI
+            const buttons = document.querySelectorAll(`#quiz-${moduleNum} .quiz-option`);
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === quiz.correct) {
+                    btn.classList.add('correct');
+                } else if (index === answerIndex && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            // Show feedback
+            const feedback = document.getElementById(`quiz-feedback-${moduleNum}`);
+            const result = document.getElementById(`quiz-result-${moduleNum}`);
+            const explanation = document.getElementById(`quiz-explanation-${moduleNum}`);
+            
+            feedback.classList.remove('hidden');
+            result.textContent = isCorrect ? '✅ Correct!' : '❌ Incorrect';
+            result.className = isCorrect ? 'font-semibold mb-2 text-green-400' : 'font-semibold mb-2 text-red-400';
+            explanation.textContent = quiz.explanation;
+            
+            // Update progress
+            moduleProgress[moduleNum].quizScore = isCorrect ? 100 : 0;
+            checkModuleCompletion(moduleNum);
+        }
+
+        function selectScenarioAnswer(moduleNum, answerIndex) {
+            const scenario = modules[moduleNum].content.scenario;
+            const isCorrect = answerIndex === scenario.correct;
+            
+            // Update UI
+            const buttons = document.querySelectorAll(`#scenario-${moduleNum} .scenario-card`);
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === scenario.correct) {
+                    btn.classList.add('correct');
+                } else if (index === answerIndex && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            // Show feedback
+            const feedback = document.getElementById(`scenario-feedback-${moduleNum}`);
+            const result = document.getElementById(`scenario-result-${moduleNum}`);
+            const explanation = document.getElementById(`scenario-explanation-${moduleNum}`);
+            
+            feedback.classList.remove('hidden');
+            result.textContent = isCorrect ? '✅ Excellent choice!' : '💡 Consider this approach:';
+            result.className = isCorrect ? 'font-semibold mb-2 text-green-400' : 'font-semibold mb-2 text-yellow-400';
+            explanation.textContent = scenario.feedback;
+            
+            checkModuleCompletion(moduleNum);
+        }
+
+        function selectPathway(pathwayIndex) {
+            // Update UI
+            const cards = document.querySelectorAll('.pathway-card');
+            cards.forEach((card, index) => {
+                if (index === pathwayIndex) {
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+            });
+            
+            // Show feedback
+            document.getElementById('pathway-feedback').classList.remove('hidden');
+            checkModuleCompletion(currentModule);
+        }
+
+        function saveReflection(moduleNum, questionIndex, value) {
+            if (!moduleProgress[moduleNum].reflections) {
+                moduleProgress[moduleNum].reflections = {};
+            }
+            moduleProgress[moduleNum].reflections[questionIndex] = value;
+            saveProgress();
+            checkModuleCompletion(moduleNum);
+        }
+
+        function loadSavedReflections() {
+            const reflections = moduleProgress[currentModule].reflections || {};
+            Object.keys(reflections).forEach(questionIndex => {
+                const textarea = document.getElementById(`reflection-${currentModule}-${questionIndex}`);
+                if (textarea) {
+                    textarea.value = reflections[questionIndex];
+                }
+            });
+        }
+
+        function checkModuleCompletion(moduleNum) {
+            const module = modules[moduleNum];
+            const progress = moduleProgress[moduleNum];
+            
+            // Check if all required elements are completed
+            let completed = true;
+            
+            // Check reflections (at least one should have content)
+            const reflectionCount = Object.keys(progress.reflections || {}).filter(key => 
+                progress.reflections[key] && progress.reflections[key].trim().length > 0
+            ).length;
+            
+            if (reflectionCount === 0) completed = false;
+            
+            // Update completion status
+            progress.completed = completed;
+            updateModuleStatus();
+            updateProgressDisplay();
+            saveProgress();
+        }
+
+        function updateModuleStatus() {
+            document.querySelectorAll('.module-item').forEach((item, index) => {
+                const moduleNum = index + 1;
+                const status = item.querySelector('.module-status');
+                const isCompleted = moduleProgress[moduleNum].completed;
+                
+                if (isCompleted) {
+                    status.className = 'module-status w-3 h-3 rounded-full bg-green-400';
+                } else if (moduleNum === currentModule) {
+                    status.className = 'module-status w-3 h-3 rounded-full bg-yellow-400';
+                } else {
+                    status.className = 'module-status w-3 h-3 rounded-full bg-gray-400';
+                }
+            });
+        }
+
+        function updateProgressDisplay() {
+            const completedModules = Object.values(moduleProgress).filter(p => p.completed).length;
+            const totalModules = Object.keys(modules).length;
+            const percentage = Math.round((completedModules / totalModules) * 100);
+            
+            document.getElementById('overallProgress').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage;
+        }
+
+        function navigateModule(direction) {
+            const newModule = currentModule + direction;
+            if (newModule >= 1 && newModule <= Object.keys(modules).length) {
+                loadModule(newModule);
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevModule');
+            const nextBtn = document.getElementById('nextModule');
+            
+            prevBtn.disabled = currentModule === 1;
+            nextBtn.disabled = currentModule === Object.keys(modules).length;
+        }
+
+        function exportReflections() {
+            const reflections = moduleProgress[currentModule].reflections || {};
+            const module = modules[currentModule];
+            
+            let content = `Shepherding 101 - ${module.title}\n`;
+            content += `${'='.repeat(50)}\n\n`;
+            
+            module.content.reflections.forEach((question, index) => {
+                content += `${index + 1}. ${question}\n`;
+                content += `${reflections[index] || 'No response provided'}\n\n`;
+            });
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `shepherding-101-module-${currentModule}-reflections.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function saveProgress() {
+            localStorage.setItem('shepherding101Progress', JSON.stringify(moduleProgress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('shepherding101Progress');
+            if (saved) {
+                moduleProgress = { ...moduleProgress, ...JSON.parse(saved) };
+            }
+        }
+
+        // Initialize the app
+        init();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9801d2c3d7dcc016',t:'MTc1ODA0MTAxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
